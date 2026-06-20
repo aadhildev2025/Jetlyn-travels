@@ -31,7 +31,7 @@ export default function Hero() {
       {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary-dark/85 via-primary-dark/70 to-dark/75 z-0" />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 w-full flex flex-col justify-between min-h-[calc(100vh-6rem)] py-10">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 w-full flex flex-col justify-between gap-12 min-h-[calc(100vh-6rem)] py-10">
         {/* Hero Text */}
         <div className="max-w-2xl mt-8 animate-fadeInUp">
           <span className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-accent text-xs font-outfit font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6">

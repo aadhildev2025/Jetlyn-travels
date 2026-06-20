@@ -105,12 +105,12 @@ export default function Footer() {
             Subscribe to receive the latest visa rules and exclusive travel deals directly in your inbox.
           </p>
           <form onSubmit={handleNewsletter}
-            className="flex bg-white/5 border border-white/10 rounded-full p-1.5 overflow-hidden">
+            className="flex items-center bg-white/5 border border-white/10 rounded-full p-1.5 w-full">
             <input type="email" value={email} onChange={e => setEmail(e.target.value)}
               placeholder="Your email address"
-              className="bg-transparent flex-1 px-4 text-sm text-white outline-none placeholder:text-white/30" />
+              className="bg-transparent flex-1 min-w-0 px-4 text-sm text-white outline-none placeholder:text-white/30" />
             <button type="submit"
-              className="w-10 h-10 rounded-full bg-accent text-primary-dark flex items-center justify-center flex-shrink-0 hover:bg-accent-hover transition-colors">
+              className="w-10 h-10 rounded-full bg-accent text-primary-dark flex items-center justify-center flex-shrink-0 hover:brightness-110 transition-colors">
               <i className="fa-solid fa-paper-plane text-sm"></i>
             </button>
           </form>
@@ -119,12 +119,12 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/10">
-        <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left text-xs">
+        <div className="max-w-6xl mx-auto px-6 py-5 pb-24 sm:pb-5 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left text-xs">
           <p className="leading-relaxed">
             Copyright &copy; 2026 <span className="text-accent font-semibold">Jetlyn Travels</span>. All Rights Reserved.
             <span className="mx-2 hidden sm:inline text-white/20">|</span>
             <span className="block sm:inline mt-1 sm:mt-0">
-              Website by <a href="https://devlooptechsl.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent text-white font-semibold transition-colors">Devloop</a>
+              Website by <a href="https://www.devloopteach.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent text-white font-semibold transition-colors">Devloop</a>
             </span>
           </p>
           <div className="flex gap-5">

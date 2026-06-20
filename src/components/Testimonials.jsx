@@ -19,6 +19,18 @@ const reviews = [
     meta: 'Honeymoon Package',
     avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop',
   },
+  {
+    text: '"I highly recommend Jetlyn Travels for their tour packages. We went on the Dubai Explorer package and everything was perfectly arranged, from the desert safari to the hotel stay. Great value for money!"',
+    name: 'Kavindu Silva',
+    meta: 'Dubai Explorer Package',
+    avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&auto=format&fit=crop',
+  },
+  {
+    text: '"The customer service is outstanding. They helped me plan a complicated multi-city trip across Europe and were always available to answer my questions. Their visa guidance was spot on."',
+    name: 'Fatima Zahra',
+    meta: 'Europe Multi-City Tour',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop',
+  },
 ]
 
 export default function Testimonials() {

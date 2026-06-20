@@ -53,30 +53,32 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-[1000] transition-all duration-500 ease-out
-          ${solidNav ? 'py-2.5' : 'py-4'}`}
+        className={`fixed top-0 left-0 w-full z-[1000] transition-all duration-500 ease-in-out
+          ${solidNav ? 'py-2.5 px-4 lg:px-6' : 'py-4 px-0 lg:px-6'}`}
       >
         {/* Dark gradient for hero readability (fades out on scroll) */}
         <div
-          className={`absolute inset-0 pointer-events-none transition-opacity duration-500
+          className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ease-in-out
             ${solidNav ? 'opacity-0' : 'bg-gradient-to-b from-black/60 via-black/20 to-transparent opacity-100'}`}
         />
 
         {/* Floating glass pill container */}
-        <div
-          className={`relative max-w-6xl transition-all duration-700 ease-out
-            ${solidNav
-              ? 'mx-4 lg:mx-auto rounded-2xl'
-              : 'mx-auto rounded-none'}`}
-          style={solidNav ? {
-            background: 'linear-gradient(135deg, rgba(15, 19, 107, 0.45) 0%, rgba(29, 35, 184, 0.35) 50%, rgba(11, 14, 42, 0.5) 100%)',
-            backdropFilter: 'blur(24px) saturate(180%)',
-            WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-            border: '1px solid rgba(255, 255, 255, 0.18)',
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.05)',
-          } : {}}
-        >
-          <div className="flex items-center justify-between px-5 h-14">
+        <div className="relative max-w-6xl mx-auto w-full h-14">
+          
+          {/* Glass background layer that fades in smoothly */}
+          <div
+            className={`absolute inset-0 transition-all duration-500 ease-in-out pointer-events-none
+              ${solidNav ? 'opacity-100 rounded-2xl' : 'opacity-0 rounded-none'}`}
+            style={{
+              background: 'linear-gradient(135deg, rgba(15, 19, 107, 0.45) 0%, rgba(29, 35, 184, 0.35) 50%, rgba(11, 14, 42, 0.5) 100%)',
+              backdropFilter: 'blur(24px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+              border: '1px solid rgba(255, 255, 255, 0.18)',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.05)',
+            }}
+          />
+
+          <div className="relative flex items-center justify-between px-5 h-full">
 
             {/* LOGO */}
             <a href="#" onClick={() => handleLink('#home')} className="flex items-center gap-2.5 group flex-shrink-0">

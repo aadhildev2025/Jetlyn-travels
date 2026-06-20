@@ -3,10 +3,10 @@ import { useRef, useEffect } from 'react'
 const destinations = [
   { name: 'Dubai, UAE', region: 'Middle East', teaser: 'Futuristic architecture, luxury desert safaris, and premium shopping.', img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=600&auto=format&fit=crop' },
   { name: 'Malaysia', region: 'Southeast Asia', teaser: 'Rainforests, beautiful islands, and the iconic Twin Towers.', img: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?q=80&w=600&auto=format&fit=crop' },
-  { name: 'Thailand', region: 'Southeast Asia', teaser: 'Golden temples, vibrant street food markets, and pristine islands.', img: 'https://images.unsplash.com/photo-1528181304800-2f09088b2ad8?q=80&w=600&auto=format&fit=crop' },
+  { name: 'Europe', region: 'Europe', teaser: 'Romantic avenues, alpine peaks, and world heritage landmarks.', img: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=600&auto=format&fit=crop' },
   { name: 'Singapore', region: 'East Asia', teaser: 'High-tech botanical gardens and spectacular urban skylines.', img: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=600&auto=format&fit=crop' },
   { name: 'Maldives', region: 'Indian Ocean', teaser: 'Premium overwater villas surrounded by crystal-clear waters.', img: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=600&auto=format&fit=crop' },
-  { name: 'Europe', region: 'Europe', teaser: 'Romantic avenues, alpine peaks, and world heritage landmarks.', img: 'https://images.unsplash.com/photo-1471623380410-a4c2c659d447?q=80&w=600&auto=format&fit=crop' },
+  { name: 'Thailand', region: 'Southeast Asia', teaser: 'Golden temples, vibrant street food markets, and pristine islands.', img: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=600&auto=format&fit=crop' },
 ]
 
 function DestCard({ dest, delay }) {

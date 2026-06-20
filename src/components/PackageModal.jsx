@@ -22,7 +22,7 @@ export default function PackageModal({ pkg, onClose }) {
     if (!form.name || !form.phone) {
       showToast('Please fill out all required fields.', 'error'); return
     }
-    const text = `Hi Jetlyn Travels! I want to book a package:\n\n*Package:* ${pkg.name}\n*Duration:* ${pkg.duration}\n*Price:* ${pkg.price}\n*Client Name:* ${form.name}\n*Phone:* ${form.phone}\n\nPlease get back to me with availability. Thanks!`
+    const text = `Hi Jetlyn Travels! I want to book a package:\n\n*Package:* ${pkg.name}\n*Duration:* ${pkg.duration}\n*Client Name:* ${form.name}\n*Phone:* ${form.phone}\n\nPlease get back to me with availability. Thanks!`
     window.open(`https://wa.me/94761525926?text=${encodeURIComponent(text)}`, '_blank')
     showToast('Inquiry generated! Redirecting to WhatsApp...', 'success')
     onClose()
@@ -81,13 +81,12 @@ export default function PackageModal({ pkg, onClose }) {
             </div>
           </div>
 
-          {/* Right: Price + Booking Form */}
+          {/* Right: Booking Form */}
           <div className="bg-white border border-slate-100 rounded-xl p-6 flex flex-col shadow-sm">
-            {/* Price box */}
+            {/* Booking Title box */}
             <div className="text-center pb-5 mb-5 border-b border-slate-100">
-              <span className="text-xs text-slate-400 uppercase tracking-wide block mb-1">Price starting from</span>
-              <span className="font-outfit font-extrabold text-4xl text-primary leading-none block mb-1">{pkg.price}</span>
-              <span className="text-[11px] text-slate-400">per person (twin-sharing basis)</span>
+              <h4 className="font-outfit font-bold text-xl text-primary-dark mb-1">Book This Package</h4>
+              <span className="text-[11px] text-slate-500">Contact us to get the best pricing options.</span>
             </div>
 
             {/* Booking mini-form */}

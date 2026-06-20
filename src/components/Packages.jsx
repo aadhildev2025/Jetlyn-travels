@@ -8,8 +8,7 @@ export const PACKAGES = [
     duration: '5 Days / 4 Nights',
     rating: '4.9',
     reviews: 120,
-    price: '$699',
-    img: 'https://images.unsplash.com/photo-1580674684081-7617fbf3d745?q=80&w=600&auto=format&fit=crop',
+    img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=600&auto=format&fit=crop',
     highlights: ['Desert Safari', 'Burj Khalifa Ticket', 'Luxury Hotel'],
     included: ['Return Flight Ticket assistance', '4 Nights in a 4-Star premium hotel', 'Daily Buffet Breakfast', 'Desert Safari with BBQ Dinner & Shows', 'Burj Khalifa ticket (124th floor)', 'Dubai Marina Cruise', 'Airport Transfers'],
     description: 'Dive into the luxurious oasis of Dubai. Scale the iconic Burj Khalifa, slide down golden dunes, and dine under the stars on a traditional wooden cruise ship. This package blends high-speed adventure with pure relaxation.',
@@ -21,8 +20,7 @@ export const PACKAGES = [
     duration: '4 Days / 3 Nights',
     rating: '5.0',
     reviews: 92,
-    price: '$999',
-    img: 'https://images.unsplash.com/photo-1596422846543-75c6fc18a50b?q=80&w=600&auto=format&fit=crop',
+    img: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=600&auto=format&fit=crop',
     highlights: ['Overwater Villa', 'Speedboat Transfer', 'Meals & Drinks'],
     included: ['3 Nights in a Premium Overwater Villa', 'All Meals (Breakfast, Lunch & Dinner)', 'Return Speedboat Transfers', 'Snorkeling gear & instructor', 'All resort taxes & green fees', 'Complimentary welcome drinks'],
     description: 'Escape to paradise. Wake up to panoramic lagoon views, dive from your deck into crystal-clear waters, and enjoy five-star hospitality on the most beautiful island chain in the Indian Ocean.',
@@ -34,12 +32,47 @@ export const PACKAGES = [
     duration: '5 Days / 4 Nights',
     rating: '4.8',
     reviews: 84,
-    price: '$480',
-    img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop',
+    img: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=600&auto=format&fit=crop',
     highlights: ['Phi Phi Island Cruise', 'Temple Excursions', '4-Star Stay'],
     included: ['2 Nights Bangkok + 2 Nights Phuket (4-Star)', 'Daily Breakfast Buffet', 'Phi Phi Island Cruise with lunch', 'Bangkok City & Temple tours', 'Internal flights (Bangkok to Phuket)', 'Return Airport Transfers'],
     description: 'Experience the contrasts of Thailand. Explore golden-spired temples and bustling markets of Bangkok, then fly south to the emerald waters of Phuket for tropical beach relaxation.',
   },
+  {
+    id: 4,
+    name: 'Classic Europe Tour',
+    badge: 'Must Visit',
+    duration: '7 Days / 6 Nights',
+    rating: '4.9',
+    reviews: 156,
+    img: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=600&auto=format&fit=crop',
+    highlights: ['Eiffel Tower', 'Louvre Museum', 'Seine Cruise'],
+    included: ['Return Flight Ticket assistance', '6 Nights in a 4-Star hotel', 'Daily Breakfast', 'Eiffel Tower Access', 'Seine River Cruise', 'City Tour', 'Airport Transfers'],
+    description: 'Immerse yourself in the romance and history of Europe. Walk the charming streets of Paris, enjoy authentic croissants, and take in the breathtaking views from the Eiffel Tower.',
+  },
+  {
+    id: 5,
+    name: 'Wonders of Japan',
+    badge: 'Culture',
+    duration: '6 Days / 5 Nights',
+    rating: '4.9',
+    reviews: 112,
+    img: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=600&auto=format&fit=crop',
+    highlights: ['Mt. Fuji Tour', 'Bullet Train', 'Kyoto Temples'],
+    included: ['3 Nights Tokyo + 2 Nights Kyoto (4-Star)', 'Daily Breakfast', 'Mt. Fuji Full Day Tour', 'Shinkansen Bullet Train Tickets', 'Kyoto Temple Pass', 'Airport Transfers'],
+    description: 'Discover the perfect blend of ancient traditions and futuristic cities. From the bustling crossings of Tokyo to the serene temples of Kyoto, Japan offers an unforgettable journey.',
+  },
+  {
+    id: 6,
+    name: 'Bali Retreat',
+    badge: 'Relaxation',
+    duration: '5 Days / 4 Nights',
+    rating: '4.7',
+    reviews: 78,
+    img: 'https://images.unsplash.com/photo-1533050487297-09b450131914?q=80&w=600&auto=format&fit=crop',
+    highlights: ['Ubud Rice Terraces', 'Beach Club', 'Temple Visit'],
+    included: ['4 Nights in a luxury resort', 'Daily Breakfast', 'Ubud cultural tour', 'Tanah Lot sunset view', 'Beach club entry', 'Return Airport Transfers'],
+    description: 'Find your zen in the beautiful island of Bali. Enjoy stunning beaches, lush rice terraces, and a vibrant culture that will leave you completely rejuvenated.',
+  }
 ]
 
 function PackageCard({ pkg, onViewDetails, delay }) {
@@ -83,13 +116,9 @@ function PackageCard({ pkg, onViewDetails, delay }) {
           ))}
         </div>
 
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-[10px] text-slate-400 uppercase tracking-wide block">From</span>
-            <span className="font-outfit font-extrabold text-2xl text-primary leading-none">{pkg.price}</span>
-          </div>
+        <div className="flex items-center justify-end mt-auto pt-2">
           <button onClick={() => onViewDetails(pkg)}
-            className="btn-primary-custom text-sm px-5 py-2.5">
+            className="btn-primary-custom text-sm px-5 py-2.5 w-full">
             View Details
           </button>
         </div>
