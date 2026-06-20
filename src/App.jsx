@@ -53,27 +53,27 @@ function App() {
     <ToastProvider>
       <div className="w-full overflow-x-hidden relative">
         <Navbar />
-      <main>
-        {currentView === 'home' ? (
-          <>
-            <Hero />
-            <About />
-            <Services />
-            <Destinations />
-            <Packages onViewDetails={setModalPackage} />
-            <WhyUs />
-            <Gallery />
-            <Testimonials />
-            <Contact />
-          </>
-        ) : currentView === 'privacy' ? (
-          <PrivacyPolicy />
-        ) : (
-          <TermsAndConditions />
-        )}
-      </main>
-      <Footer />
-      <WhatsAppFloat />
+        <main>
+          {currentView === 'home' ? (
+            <>
+              <Hero />
+              <About />
+              <Services />
+              <Destinations />
+              <Packages onViewDetails={setModalPackage} />
+              <WhyUs />
+              <Gallery />
+              <Testimonials />
+              <Contact />
+            </>
+          ) : currentView === 'privacy' ? (
+            <PrivacyPolicy />
+          ) : (
+            <TermsAndConditions />
+          )}
+        </main>
+        <Footer />
+        <WhatsAppFloat />
         {modalPackage && (
           <PackageModal pkg={modalPackage} onClose={() => setModalPackage(null)} />
         )}
