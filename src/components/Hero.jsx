@@ -21,12 +21,9 @@ export default function Hero() {
 
   return (
     <section id="home"
-      className="relative min-h-screen flex items-center text-white pt-24"
+      className="relative min-h-screen flex items-center text-white pt-24 bg-cover bg-center bg-no-repeat md:bg-fixed"
       style={{
         backgroundImage: `url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1600&auto=format&fit=crop')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundAttachment: 'fixed',
       }}>
       {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary-dark/85 via-primary-dark/70 to-dark/75 z-0" />

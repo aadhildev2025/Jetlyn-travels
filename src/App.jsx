@@ -51,7 +51,8 @@ function App() {
 
   return (
     <ToastProvider>
-      <Navbar />
+      <div className="w-full overflow-x-hidden relative">
+        <Navbar />
       <main>
         {currentView === 'home' ? (
           <>
@@ -73,9 +74,10 @@ function App() {
       </main>
       <Footer />
       <WhatsAppFloat />
-      {modalPackage && (
-        <PackageModal pkg={modalPackage} onClose={() => setModalPackage(null)} />
-      )}
+        {modalPackage && (
+          <PackageModal pkg={modalPackage} onClose={() => setModalPackage(null)} />
+        )}
+      </div>
     </ToastProvider>
   )
 }
