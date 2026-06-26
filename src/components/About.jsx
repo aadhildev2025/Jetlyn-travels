@@ -1,14 +1,15 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 
 const highlights = [
-  { icon: 'fa-earth-americas', title: 'Global Network', desc: 'Partnerships with top airlines and premium hotels worldwide.' },
-  { icon: 'fa-shield-halved', title: 'Trusted Assistance', desc: 'Licensed travel advisory giving you peace of mind every mile.' },
+  { icon: 'fa-snowflake', title: 'Sweden & Denmark Focus', desc: 'Dedicated solely to travellers heading to Sweden and Denmark — we know these destinations inside out.' },
+  { icon: 'fa-shield-halved', title: 'Founder\'s Personal Touch', desc: '10+ years of living and travelling across Sweden & Denmark — bringing you real, on-the-ground expertise.' },
+  { icon: 'fa-stamp', title: 'Schengen Visa Guidance', desc: 'Step-by-step visa support tailored for Sweden and Denmark, handled with care from start to finish.' },
 ]
 
 const stats = [
   { value: '500+', label: 'Happy Clients' },
-  { value: '30+', label: 'Destinations' },
   { value: '98%', label: 'Visa Success Rate' },
+  { value: '1+', label: 'Year in Business' },
 ]
 
 export default function About() {
@@ -23,17 +24,17 @@ export default function About() {
           {/* Image Stack */}
           <div ref={imgRef} className="relative h-[460px] hidden lg:block">
             <div className="absolute top-0 left-0 w-3/4 h-[85%] rounded-2xl overflow-hidden shadow-xl">
-              <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=800&auto=format&fit=crop"
-                alt="Travel Planning" className="w-full h-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1509356843151-3e7d96241e11?q=80&w=800&auto=format&fit=crop"
+                alt="Stockholm, Sweden" className="w-full h-full object-cover" />
             </div>
             <div className="absolute bottom-0 right-0 w-[55%] h-[65%] rounded-2xl overflow-hidden shadow-lg">
-              <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=600&auto=format&fit=crop"
-                alt="Destinations" className="w-full h-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?q=80&w=600&auto=format&fit=crop"
+                alt="Copenhagen, Denmark" className="w-full h-full object-cover" />
             </div>
             {/* Badge */}
             <div className="absolute bottom-10 -left-5 bg-primary text-white px-6 py-5 rounded-2xl shadow-blue border-b-4 border-accent z-10 flex flex-col items-center text-center">
               <span className="font-outfit font-extrabold text-3xl text-accent leading-none">1+</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest mt-1">Year of Excellence</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest mt-1">Year Experience</span>
             </div>
           </div>
 
@@ -41,26 +42,23 @@ export default function About() {
           <div ref={textRef}>
             <span className="section-subtitle">Who We Are</span>
             <h2 className="font-outfit font-bold text-4xl text-primary-dark leading-tight mb-5">
-              Your Gateway to the World
+              Built for Sweden & Denmark Travellers
             </h2>
-            <p className="text-slate-500 text-[1.02rem] mb-4 leading-relaxed">
-              At <strong className="text-primary-dark">JETLYN TRAVELS</strong>, we believe travel has the power to transform.
-              With more than a year of dedicated experience, we specialize in smooth, worry-free travel solutions tailored to
-              individual travelers, families, and organizations.
-            </p>
             <p className="text-slate-500 text-[1.02rem] mb-8 leading-relaxed">
-              From securing cheap flight tickets to navigating complex international visa processes, our team works
-              tirelessly to open doors to your dream destinations.
+              <strong className="text-primary-dark">JETLYN TRAVELS</strong> is a young, passionate agency dedicated entirely to{' '}
+              <strong className="text-primary-dark">Sweden and Denmark</strong>. While we're new to the industry,
+              our founder carries over <strong className="text-primary-dark">10 years of personal ties</strong> — living, exploring, and building connections across both countries —
+              turning that deep familiarity into seamless travel experiences for our clients.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
+            <div className="grid grid-cols-1 gap-4 mb-10">
               {highlights.map(h => (
-                <div key={h.title} className="flex gap-4 group">
-                  <div className="w-12 h-12 rounded-full bg-primary/8 text-primary flex items-center justify-center text-xl flex-shrink-0 transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-110">
+                <div key={h.title} className="flex gap-4 group items-start">
+                  <div className="w-11 h-11 rounded-xl bg-primary/8 text-primary flex items-center justify-center text-lg flex-shrink-0 transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-110">
                     <i className={`fa-solid ${h.icon}`}></i>
                   </div>
                   <div>
-                    <h4 className="font-outfit font-bold text-primary-dark mb-1">{h.title}</h4>
+                    <h4 className="font-outfit font-bold text-primary-dark mb-0.5">{h.title}</h4>
                     <p className="text-slate-500 text-sm leading-snug">{h.desc}</p>
                   </div>
                 </div>

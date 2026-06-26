@@ -3,6 +3,7 @@ import { ToastProvider } from './context/ToastContext'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
+import OurPartners from './components/OurPartners'
 import Services from './components/Services'
 import Destinations from './components/Destinations'
 import Packages from './components/Packages'
@@ -58,6 +59,7 @@ function App() {
             <>
               <Hero />
               <About />
+              <OurPartners />
               <Services />
               <Destinations />
               <Packages onViewDetails={setModalPackage} />

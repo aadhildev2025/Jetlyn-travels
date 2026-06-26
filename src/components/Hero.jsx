@@ -3,20 +3,20 @@ import { useToast } from '../context/ToastContext'
 
 export default function Hero() {
   const { showToast } = useToast()
-  const [form, setForm] = useState({ destination: '', service: '', date: '' })
+  const [form, setForm] = useState({ destination: '', service: '', departDate: '', returnDate: '' })
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!form.destination || !form.service || !form.date) {
+    if (!form.destination || !form.service || !form.departDate) {
       showToast('Please fill out all fields.', 'error')
       return
     }
-    const text = `Hi Jetlyn Travels, I am looking for:\n\n*Destination:* ${form.destination}\n*Service:* ${form.service}\n*Travel Date:* ${form.date}\n\nCan you check availability?`
+    const text = `Hi Jetlyn Travels, I am looking for:\n\n*Destination:* ${form.destination}\n*Service:* ${form.service}\n*Departure Date:* ${form.departDate}${form.returnDate ? `\n*Return Date:* ${form.returnDate}` : ''}\n\nCan you check availability?`
     showToast('Redirecting to WhatsApp...', 'success')
     setTimeout(() => {
       window.open(`https://wa.me/94761525926?text=${encodeURIComponent(text)}`, '_blank')
     }, 800)
-    setForm({ destination: '', service: '', date: '' })
+    setForm({ destination: '', service: '', departDate: '', returnDate: '' })
   }
 
   return (
@@ -51,11 +51,11 @@ export default function Hero() {
         </div>
 
         {/* Quick Booking Bar */}
-        <div className="mt-auto bg-white/10 backdrop-blur-2xl border border-white/20 rounded-2xl md:rounded-full px-6 md:px-8 py-5 shadow-premium">
+        <div className="mt-auto bg-white/10 backdrop-blur-2xl border border-white/20 rounded-2xl px-6 md:px-8 py-5 shadow-premium">
           <form onSubmit={handleSubmit}
-            className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+            className="grid grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto] gap-x-6 gap-y-4 items-end">
             {/* Destination */}
-            <div className="flex flex-col">
+            <div className="flex flex-col col-span-2 lg:col-span-1">
               <label className="text-accent text-xs font-outfit font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                 <i className="fa-solid fa-location-dot"></i> Destination
               </label>
@@ -63,13 +63,22 @@ export default function Hero() {
                 onChange={e => setForm(p => ({ ...p, destination: e.target.value }))}
                 className="bg-transparent text-white text-sm font-medium outline-none cursor-pointer [&>option]:bg-primary-dark">
                 <option value="" disabled>Where to go?</option>
-                {['Dubai, UAE', 'Malaysia', 'Thailand', 'Singapore', 'Maldives', 'Europe'].map(d => (
+                {[
+                  'Stockholm Arlanda, Sweden',
+                  'Copenhagen, Denmark',
+                  'Melbourne, Australia',
+                  'Rome, Italy',
+                  'Narita, Japan',
+                  'Dubai, UAE',
+                  'Europe',
+                ].map(d => (
                   <option key={d} value={d}>{d}</option>
                 ))}
               </select>
             </div>
+
             {/* Service */}
-            <div className="flex flex-col">
+            <div className="flex flex-col col-span-2 lg:col-span-1">
               <label className="text-accent text-xs font-outfit font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                 <i className="fa-solid fa-passport"></i> Service
               </label>
@@ -82,21 +91,36 @@ export default function Hero() {
                 ))}
               </select>
             </div>
-            {/* Date */}
+
+            {/* Departure Date */}
             <div className="flex flex-col">
               <label className="text-accent text-xs font-outfit font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                <i className="fa-solid fa-calendar-days"></i> Travel Date
+                <i className="fa-solid fa-plane-departure"></i> Departure
               </label>
-              <input type="date" value={form.date}
-                onChange={e => setForm(p => ({ ...p, date: e.target.value }))}
+              <input type="date" value={form.departDate}
+                onChange={e => setForm(p => ({ ...p, departDate: e.target.value }))}
                 className="bg-transparent text-white text-sm font-medium outline-none [color-scheme:dark]" />
             </div>
+
+            {/* Return Date */}
+            <div className="flex flex-col">
+              <label className="text-accent text-xs font-outfit font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                <i className="fa-solid fa-plane-arrival"></i> Return
+              </label>
+              <input type="date" value={form.returnDate}
+                onChange={e => setForm(p => ({ ...p, returnDate: e.target.value }))}
+                min={form.departDate || ''}
+                className="bg-transparent text-white text-sm font-medium outline-none [color-scheme:dark]" />
+            </div>
+
             {/* Submit */}
-            <button type="submit"
-              className="btn-primary-custom justify-center md:justify-between py-3.5 rounded-full text-sm font-semibold">
-              <span>Check Availability</span>
-              <i className="fa-solid fa-arrow-right-long"></i>
-            </button>
+            <div className="col-span-2 lg:col-span-1 flex justify-end">
+              <button type="submit"
+                className="btn-primary-custom justify-center py-3.5 rounded-full text-sm font-semibold whitespace-nowrap w-full lg:w-auto">
+                <span>Check Availability</span>
+                <i className="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
           </form>
         </div>
       </div>
